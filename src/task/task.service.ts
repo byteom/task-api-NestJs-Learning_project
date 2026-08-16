@@ -8,6 +8,7 @@
  */
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateTaskDto } from './dto/create-task.dto';
+import{UpdateTaskDto}  from "./dto/update-task.dto" 
 import { Task } from './task.interface';
 
 @Injectable()
@@ -63,4 +64,16 @@ export class TaskService {
     this.tasks.push(newTask);
     return newTask;
   }
+
+ // service
+updateTask(id: number, dto: UpdateTaskDto): Task {
+  const task = this.getTaskById(id); // reuse existing method — already throws NotFoundException
+  Object.assign(task, dto);
+  return task;
+}
+
+deleteTask(id: number): void {
+  const task = this.getTaskById(id); // existence check
+  this.tasks.splice(this.tasks.indexOf(task), 1);
+}
 }

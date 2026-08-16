@@ -13,13 +13,17 @@ import {
   Body,
   Controller,
   Get,
+  HttpCode,
   Param,
   ParseIntPipe,
   Post,
+  Patch,
+  Delete,
 } from '@nestjs/common';
 import { CreateTaskDto } from './dto/create-task.dto';
 import { TaskService } from './task.service';
 import type { Task } from './task.interface';
+import { UpdateTaskDto } from './dto/update-task.dto';
 
 @Controller()
 export class TaskController {
@@ -55,4 +59,16 @@ export class TaskController {
   createTask(@Body() createTaskDto: CreateTaskDto): Task {
     return this.taskService.createTask(createTaskDto);
   }
+
+  // controller
+@Patch('/tasks/:id')
+updateTask(@Param('id', ParseIntPipe) id: number, @Body() dto: UpdateTaskDto): Task {
+    return this.taskService.updateTask(id, dto);
+}
+
+@Delete('/tasks/:id')
+@HttpCode(204)
+deleteTask(@Param('id', ParseIntPipe) id: number): void {
+    this.taskService.deleteTask(id);
+}
 }
